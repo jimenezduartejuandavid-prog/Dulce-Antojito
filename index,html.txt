@@ -1,0 +1,484 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dulce Antojito - Menú & Pedidos</title>
+  <style>
+    :root {
+      --pink-primary: #ff85a2;
+      --pink-bg: #fff0f5;
+      --mint-accent: #4ecdc4;
+      --yellow-accent: #ffe66d;
+      --purple-accent: #c77dff;
+      --dark-text: #4a4a4a;
+    }
+
+    * {
+      box-sizing: border-box;
+      font-family: 'Poppins', Arial, sans-serif;
+    }
+
+    body {
+      background-color: var(--pink-bg);
+      color: var(--dark-text);
+      margin: 0;
+      padding: 0;
+      padding-bottom: 110px;
+    }
+
+    header {
+      background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 99%, #fecfef 100%);
+      text-align: center;
+      padding: 25px 15px;
+      border-bottom-left-radius: 25px;
+      border-bottom-right-radius: 25px;
+      box-shadow: 0 4px 12px rgba(255, 133, 162, 0.3);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .logo-header {
+      width: 110px;
+      height: 110px;
+      object-fit: contain;
+      border-radius: 50%;
+      background: #fff;
+      padding: 5px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.15);
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 32px;
+      color: #fff;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.15);
+      font-weight: 800;
+    }
+
+    header p {
+      margin: 5px 0 12px 0;
+      color: #fff;
+      font-size: 16px;
+      font-weight: 500;
+    }
+
+    .btn-instagram {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+      color: white;
+      text-decoration: none;
+      font-weight: bold;
+      font-size: 14px;
+      padding: 8px 16px;
+      border-radius: 20px;
+      box-shadow: 0 3px 8px rgba(0,0,0,0.15);
+      transition: transform 0.2s;
+    }
+
+    .btn-instagram:hover {
+      transform: scale(1.05);
+    }
+
+    .container {
+      max-width: 800px;
+      margin: 20px auto;
+      padding: 0 15px;
+    }
+
+    .nequi-box {
+      background: white;
+      border: 2px dashed var(--pink-primary);
+      border-radius: 16px;
+      padding: 15px 20px;
+      text-align: center;
+      margin-bottom: 25px;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.05);
+    }
+
+    .nequi-box h3 {
+      margin: 0 0 5px 0;
+      color: #e6007e;
+      font-size: 18px;
+    }
+
+    .nequi-box p {
+      margin: 3px 0;
+      font-size: 15px;
+      color: #333;
+    }
+
+    .section-title {
+      font-size: 22px;
+      color: var(--pink-primary);
+      border-bottom: 3px solid var(--mint-accent);
+      display: inline-block;
+      padding-bottom: 5px;
+      margin: 25px 0 15px;
+      font-weight: 700;
+    }
+
+    .menu-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(230px, 1fr));
+      gap: 15px;
+    }
+
+    .card {
+      background: white;
+      border-radius: 16px;
+      padding: 15px;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.06);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s, box-shadow 0.2s;
+      border: 1px solid #ffe1e9;
+      text-align: center;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 6px 16px rgba(255, 133, 162, 0.2);
+    }
+
+    .card-img {
+      width: 100%;
+      height: 160px;
+      object-fit: contain;
+      border-radius: 10px;
+      margin-bottom: 12px;
+      background-color: #fff0f5;
+    }
+
+    .card-title {
+      font-size: 18px;
+      font-weight: bold;
+      color: #ff6b8b;
+      margin: 0 0 5px 0;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .card-price {
+      font-size: 16px;
+      font-weight: bold;
+      color: #2b2b2b;
+      margin-bottom: 10px;
+    }
+
+    .btn-add {
+      background-color: var(--pink-primary);
+      color: white;
+      border: none;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-weight: bold;
+      cursor: pointer;
+      width: 100%;
+      transition: background 0.2s;
+    }
+
+    .btn-add:hover {
+      background-color: #ff527b;
+    }
+
+    .cart-bar {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: white;
+      padding: 12px 20px;
+      box-shadow: 0 -4px 15px rgba(0,0,0,0.15);
+      z-index: 1000;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cart-summary {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .cart-info {
+      font-size: 16px;
+      font-weight: bold;
+      color: #333;
+      cursor: pointer;
+    }
+
+    .btn-whatsapp {
+      background-color: #25D366;
+      color: white;
+      border: none;
+      padding: 10px 18px;
+      border-radius: 25px;
+      font-size: 15px;
+      font-weight: bold;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      box-shadow: 0 4px 10px rgba(37, 211, 102, 0.3);
+    }
+
+    .btn-whatsapp:hover {
+      background-color: #1ebc57;
+    }
+
+    .cart-details {
+      max-height: 180px;
+      overflow-y: auto;
+      border-top: 1px solid #eee;
+      padding-top: 10px;
+      display: none;
+    }
+
+    .cart-details.active {
+      display: block;
+    }
+
+    .cart-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 8px;
+      font-size: 14px;
+    }
+
+    .btn-remove {
+      background: #ff4d4d;
+      color: white;
+      border: none;
+      padding: 4px 8px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 11px;
+      font-weight: bold;
+    }
+
+    .delivery-checkbox {
+      margin: 15px 0;
+      background: #fdf2f5;
+      padding: 10px;
+      border-radius: 8px;
+      font-size: 14px;
+    }
+
+    .toggle-cart-btn {
+      background: none;
+      border: none;
+      color: var(--pink-primary);
+      text-decoration: underline;
+      cursor: pointer;
+      font-size: 13px;
+      padding: 0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <!-- Logo de Dulce Antojito -->
+    <img src="logo.jpg" alt="Logo Dulce Antojito" class="logo-header" onerror="this.style.display='none'">
+    <h1>🍓 Dulce Antojito 🍦</h1>
+    <p>¡Los mejores postres y antojos en tu puerta!</p>
+    
+    <!-- Botón de Instagram -->
+    <a href="https://www.instagram.com/dulce_ant0jito/" target="_blank" class="btn-instagram">
+      📸 Síguenos en Instagram
+    </a>
+  </header>
+
+  <div class="container">
+
+    <div class="nequi-box">
+      <h3>📍 Dirección de Atención</h3>
+      <p><strong>Cra. 20 # 10-47</strong></p>
+      <hr style="border: 0; border-top: 1px dashed #ff85a2; margin: 10px 0;">
+      <h3>📲 Medio de Pago Nequi</h3>
+      <p><strong>Número:</strong> 302 345 2194</p>
+      <p><strong>Titular:</strong> Zharick Reales</p>
+    </div>
+
+    <div class="section-title">🍓 Especiales de Fresas</div>
+    <div class="menu-grid" id="fresas-grid"></div>
+
+    <div class="section-title">🍫 Toppings Adicionales ($2.000 c/u)</div>
+    <div class="menu-grid" id="toppings-grid"></div>
+
+    <div class="delivery-checkbox">
+      <label>
+        <input type="checkbox" id="delivery-check" onchange="updateCart()">
+        <strong>🛵 Agregar Domicilio (+$3.000)</strong>
+      </label>
+    </div>
+
+  </div>
+
+  <div class="cart-bar">
+    <div id="cart-details" class="cart-details"></div>
+    
+    <div class="cart-summary">
+      <div class="cart-info" onclick="toggleCartDetails()">
+        🛒 <span id="cart-count">0 productos</span> | Total: <span id="cart-total">$0</span>
+        <br>
+        <button class="toggle-cart-btn" id="toggle-btn">Ver / Eliminar productos</button>
+      </div>
+      <button class="btn-whatsapp" onclick="sendOrder()">
+        💬 Pedir por WhatsApp
+      </button>
+    </div>
+  </div>
+
+  <script>
+    const PHONE_NUMBER = "573023452194";
+
+    const menuFresas = [
+      { 
+        name: "Fresa Sencilla", 
+        desc: "Fresa, Crema, Arequipe o Leche Condensada", 
+        price: 9000,
+        image: "image_7fe3bd.png"
+      },
+      { 
+        name: "Fresa Mediana", 
+        desc: "Fresa, Crema, Arequipe o Leche Condensada", 
+        price: 11000,
+        image: "image_7fe361.png"
+      },
+      { 
+        name: "MiNi GOL", 
+        desc: "Fresa, Crema, Arequipe o Leche Cond., Gol", 
+        price: 11000,
+        image: "image_7fe2fe.png"
+      },
+      { name: "Fresa Candy", desc: "Fresa, Crema, Arequipe o Leche Cond., Quipitos", price: 11000 },
+      { name: "Choco Fresa", desc: "Fresas, Crema, Arequipe, Leche Cond., Brownie", price: 14000 },
+      { name: "Fresa con Oreo", desc: "Fresas, Crema, Arequipe, Leche Cond., Oreo", price: 14000 },
+      { name: "Choki Fresa", desc: "Fresas, Crema, Arequipe, Leche Cond., Chokis", price: 14000 },
+      { name: "Especial de Oreo", desc: "Fresas, Crema, Arequipe, Leche Cond., Oreo, Choco Disk", price: 16000 },
+      { name: "Fresa Jumbo", desc: "Fresas, Crema, Arequipe, Leche Cond., Chokis", price: 21000 }
+    ];
+
+    const toppings = [
+      { name: "Topping Oreo", desc: "Galletera Oreo triturada", price: 2000 },
+      { name: "Topping Mini Chips", desc: "Galletas Mini Chips", price: 2000 },
+      { name: "Topping Choco Disk", desc: "Lentejas de chocolate", price: 2000 },
+      { name: "Topping Brownie", desc: "Trozos de brownie casero", price: 2000 },
+      { name: "Topping Gol", desc: "Chocolatina Gol", price: 2000 },
+      { name: "Topping Quipitos", desc: "Polvo efervescente Quipitos", price: 2000 }
+    ];
+
+    let cart = [];
+
+    function renderMenu(items, containerId) {
+      const container = document.getElementById(containerId);
+      items.forEach(item => {
+        const card = document.createElement('div');
+        card.className = 'card';
+        
+        const imgHTML = item.image ? 
+          `<img src="${item.image}" alt="${item.name}" class="card-img" onerror="this.style.display='none'">` : '';
+
+        card.innerHTML = `
+          <div>
+            ${imgHTML}
+            <div class="card-title">${item.name}</div>
+            <div class="card-desc">${item.desc}</div>
+          </div>
+          <div>
+            <div class="card-price">$${item.price.toLocaleString('es-CO')}</div>
+            <button class="btn-add" onclick="addToCart('${item.name}', ${item.price})">+ Agregar</button>
+          </div>
+        `;
+        container.appendChild(card);
+      });
+    }
+
+    function addToCart(name, price) {
+      cart.push({ name, price });
+      updateCart();
+    }
+
+    function removeFromCart(index) {
+      cart.splice(index, 1);
+      updateCart();
+    }
+
+    function toggleCartDetails() {
+      const details = document.getElementById('cart-details');
+      const btn = document.getElementById('toggle-btn');
+      if (details.classList.contains('active')) {
+        details.classList.remove('active');
+        btn.textContent = "Ver / Eliminar productos";
+      } else {
+        details.classList.add('active');
+        btn.textContent = "Ocultar lista";
+      }
+    }
+
+    function updateCart() {
+      const hasDelivery = document.getElementById('delivery-check').checked;
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      if (hasDelivery) total += 3000;
+
+      document.getElementById('cart-count').textContent = `${cart.length} item(s)`;
+      document.getElementById('cart-total').textContent = `$${total.toLocaleString('es-CO')}`;
+
+      const detailsContainer = document.getElementById('cart-details');
+      detailsContainer.innerHTML = '';
+
+      if (cart.length === 0) {
+        detailsContainer.innerHTML = '<p style="margin:5px 0; color:#888; font-size:12px;">Tu carrito está vacío.</p>';
+      } else {
+        cart.forEach((item, index) => {
+          const itemRow = document.createElement('div');
+          itemRow.className = 'cart-item';
+          itemRow.innerHTML = `
+            <span>• ${item.name} ($${item.price.toLocaleString('es-CO')})</span>
+            <button class="btn-remove" onclick="removeFromCart(${index})">🗑️ No me gustó esto / Quitar</button>
+          `;
+          detailsContainer.appendChild(itemRow);
+        });
+      }
+    }
+
+    function sendOrder() {
+      if (cart.length === 0) {
+        alert("Por favor selecciona al menos un producto antes de realizar tu pedido.");
+        return;
+      }
+
+      const hasDelivery = document.getElementById('delivery-check').checked;
+      let total = cart.reduce((sum, item) => sum + item.price, 0);
+      if (hasDelivery) total += 3000;
+
+      let itemsList = cart.map((item) => `• ${item.name} ($${item.price.toLocaleString('es-CO')})`).join('\n');
+      if (hasDelivery) {
+        itemsList += `\n• 🛵 Domicilio ($3.000)`;
+      }
+
+      const message = `¡Hola *Dulce Antojito*! 🍓✨\n\nQuiero hacer el siguiente pedido:\n${itemsList}\n\n*Total a pagar:* $${total.toLocaleString('es-CO')}\n*Dirección:* Cra. 20 # 10-47\n*Medio de Pago:* Nequi (302 345 2194 - Zharick Reales)\n\n¿Me confirman disponibilidad por favor?`;
+
+      const whatsappUrl = `https://wa.me/${PHONE_NUMBER}?text=${encodeURIComponent(message)}`;
+      window.open(whatsappUrl, '_blank');
+    }
+
+    renderMenu(menuFresas, 'fresas-grid');
+    renderMenu(toppings, 'toppings-grid');
+  </script>
+</body>
+</html>
